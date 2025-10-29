@@ -1,5 +1,7 @@
 # EMG Movement Classifier
 
+[![Test Classifier Pipeline](https://github.com/katzlabbrandeis/blech_emg_classifier/actions/workflows/test.yml/badge.svg)](https://github.com/katzlabbrandeis/blech_emg_classifier/actions/workflows/test.yml)
+
 This repository contains code for classifying EMG (electromyography) movement patterns using XGBoost.
 
 ## Project Structure
@@ -123,9 +125,36 @@ Contains functions for visualizing classification results:
 - `scale_obj.pkl`: Fitted data scaler
 - `event_code_dict.json`: Movement type label mappings
 
+## Testing
+
+The repository includes comprehensive tests to verify the accuracy and consistency of the classifier pipeline.
+
+### Running Tests
+
+```bash
+# Run all tests
+python -m pytest tests/test_classifier_pipeline.py -v
+
+# Run specific test class
+python -m pytest tests/test_classifier_pipeline.py::TestArtifactLoading -v
+
+# Run with detailed output
+python -m pytest tests/test_classifier_pipeline.py -v --tb=long
+```
+
+### Test Coverage
+
+The test suite includes 20 tests covering:
+- **Artifact Loading**: Verifies all model artifacts load correctly
+- **Prediction Consistency**: Ensures deterministic predictions across multiple loads
+- **End-to-End Pipeline**: Tests complete inference workflow
+- **Error Handling**: Validates graceful error handling for missing artifacts
+
+Tests run automatically on all pull requests via GitHub Actions.
+
 ## Requirements
 
-- Python 3.6+
+- Python 3.11+
 - NumPy
 - Pandas
 - Scikit-learn
@@ -133,5 +162,6 @@ Contains functions for visualizing classification results:
 - SciPy
 - Matplotlib
 - tqdm
+- pytest (for testing)
 
 See requirements.txt for specific versions.
